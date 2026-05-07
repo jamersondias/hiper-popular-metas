@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hiper Popular — Metas dos Gerentes</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800&display=swap');
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#B52035;--red-d:#8B1728;--red-l:#D4253E;
+  --yellow:#F5D000;
+  --bg:#0D0809;--s1:#180B0D;--s2:#221014;--s3:#2A1018;
+  --border:#3A1520;--border2:#5A2030;
+  --text:#F5EDE8;--muted:#A08088;
+  --green:#3ECF6E;--amber:#F5C842;
+  --font:'Barlow',sans-serif;--fc:'Barlow Condensed',sans-serif;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font);min-height:100vh;font-size:14px}
+
+/* ── TOPBAR ── */
+.topbar{display:flex;align-items:center;gap:0;padding:0 24px;height:60px;background:var(--s1);border-bottom:2px solid var(--red);position:sticky;top:0;z-index:50}
+.logo-box{display:flex;align-items:center;gap:10px}
+.logo-cross{width:34px;height:34px;position:relative;flex-shrink:0}
+.logo-cross svg{width:34px;height:34px}
+.brand-name{font-family:var(--fc);font-size:20px;font-weight:700;color:var(--red);letter-spacing:.5px;line-height:1}
+.brand-sub{font-size:10px;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.divider{width:1px;height:32px;background:var(--border2);margin:0 18px}
+.page-tag{font-family:var(--fc);font-size:13px;font-weight:600;letter-spacing:2px;color:var(--muted);text-transform:uppercase}
+.spacer{flex:1}
+.date-pill{background:var(--s2);border:1px solid var(--border2);border-radius:8px;padding:5px 13px;font-size:12px;color:var(--muted);font-weight:500}
+.connect-btn{background:var(--red);color:#fff;border:none;border-radius:8px;padding:7px 16px;font-family:var(--font);font-weight:600;font-size:13px;cursor:pointer;margin-left:12px;transition:background .15s;display:flex;align-items:center;gap:6px}
+.connect-btn:hover{background:var(--red-l)}
+
+/* ── TOOLBAR ── */
+.toolbar{display:flex;gap:10px;padding:12px 24px;background:var(--s1);border-bottom:1px solid var(--border);flex-wrap:wrap;align-items:center}
+.toolbar input,.toolbar select{background:var(--s2);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:7px 12px;font-family:var(--font);font-size:13px;outline:none;transition:border-color .2s}
+.toolbar input:focus,.toolbar select:focus{border-color:var(--red)}
+.toolbar input{flex:1;min-width:180px}
+.toolbar input::placeholder{color:var(--muted)}
+
+/* ── MAIN ── */
+.main{padding:20px 24px;display:flex;flex-direction:column;gap:20px;max-width:1400px;margin:0 auto;width:100%}
+
+/* ── KPIs ── */
+.section-label{font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:10px}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.kpi{background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:14px 16px}
+.kpi-lbl{font-size:10px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.kpi-val{font-family:var(--fc);font-size:26px;font-weight:700;line-height:1}
+.kpi-sub{font-size:10px;color:var(--muted);margin-top:3px}
+.c-red{color:var(--red-l)}.c-green{color:var(--green)}.c-amber{color:var(--amber)}
+
+/* ── CARDS ── */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.card{background:var(--s1);border:1px solid var(--border);border-radius:14px;overflow:hidden;transition:border-color .2s,transform .15s}
+.card:hover{border-color:var(--red);transform:translateY(-2px)}
+.card-bar{height:3px;background:linear-gradient(90deg,var(--red),var(--red-d))}
+.card-head{padding:14px 16px 10px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)}
+.avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex-shrink:0;border:2px solid var(--red);background:#2e0810;color:var(--red-l)}
+.card-name{font-weight:700;font-size:15px}
+.card-role{font-size:11px;color:var(--muted);margin-top:2px;font-weight:500}
+.status-dot{width:10px;height:10px;border-radius:50%;margin-left:auto;flex-shrink:0}
+.dot-green{background:var(--green);box-shadow:0 0 8px var(--green)}
+.dot-amber{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+.dot-red{background:var(--red-l);box-shadow:0 0 8px var(--red-l)}
+
+/* Indicadores dentro do card */
+.card-body{padding:12px 16px;display:flex;flex-direction:column;gap:8px}
+.ind-row{}
+.ind-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px}
+.ind-name{font-size:11px;color:var(--muted);font-weight:500}
+.ind-vals{font-size:10px;color:var(--muted);margin-bottom:4px}
+.ind-pct{font-family:var(--fc);font-size:12px;font-weight:700}
+.bar{background:var(--s2);border-radius:3px;height:5px;overflow:hidden;margin-bottom:2px}
+.bar-fill{height:100%;border-radius:3px;transition:width .7s cubic-bezier(.4,0,.2,1)}
+.bg-green{background:var(--green)}.bg-amber{background:var(--amber)}.bg-red{background:var(--red-l)}
+
+.card-foot{padding:8px 16px;background:var(--s2);display:flex;align-items:center;gap:8px}
+.tag{font-size:10px;font-weight:700;font-family:var(--fc);letter-spacing:.5px;background:var(--s3);border:1px solid var(--border2);border-radius:5px;padding:2px 9px;color:var(--muted)}
+
+/* ── TABELA DIÁRIA ── */
+.daily-wrap{background:var(--s1);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.daily-head{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.daily-title{font-family:var(--fc);font-size:17px;font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:12px}
+.tbl th{padding:9px 14px;text-align:left;font-size:10px;font-weight:700;letter-spacing:1.2px;color:var(--muted);text-transform:uppercase;border-bottom:1px solid var(--border);white-space:nowrap}
+.tbl td{padding:9px 14px;border-bottom:1px solid var(--border);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:var(--s2)}
+.chip{display:inline-block;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.4px}
+.chip-ok{background:#0f2e1c;color:var(--green);border:1px solid #1a5030}
+.chip-warn{background:#2e2200;color:var(--amber);border:1px solid #5a4200}
+.chip-bad{background:#2e0810;color:var(--red-l);border:1px solid #5a1020}
+
+/* ── MODAL ── */
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);align-items:center;justify-content:center;z-index:200;padding:16px}
+.modal-bg.open{display:flex}
+.modal{background:var(--s1);border:1px solid var(--border2);border-radius:16px;padding:26px;width:min(520px,100%);display:flex;flex-direction:column;gap:14px;max-height:90vh;overflow-y:auto}
+.modal-title{font-family:var(--fc);font-size:20px;font-weight:700}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:10px;color:var(--muted);font-weight:700;letter-spacing:.8px;text-transform:uppercase}
+.field input,.field select,.field textarea{background:var(--s2);border:1px solid var(--border2);border-radius:8px;color:var(--text);padding:9px 12px;font-family:var(--font);font-size:13px;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus{border-color:var(--red)}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:4px}
+.btn-cancel{background:var(--s2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:8px 18px;font-family:var(--font);font-weight:600;font-size:13px;cursor:pointer}
+.btn-ok{background:var(--red);color:#fff;border:none;border-radius:8px;padding:8px 18px;font-family:var(--font);font-weight:600;font-size:13px;cursor:pointer;transition:background .15s}
+.btn-ok:hover{background:var(--red-l)}
+.hint{font-size:11px;color:var(--muted);line-height:1.7;background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:10px 14px}
+.hint code{background:var(--s3);border:1px solid var(--border2);border-radius:4px;padding:1px 6px;font-size:11px;color:var(--yellow)}
+.btn-daily{background:var(--s2);color:var(--text);border:1px solid var(--border2);border-radius:8px;padding:6px 13px;font-family:var(--font);font-weight:600;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:border-color .15s}
+.btn-daily:hover{border-color:var(--red);color:var(--red)}
+
+/* ── EMPTY ── */
+.empty{color:var(--muted);padding:32px 0;grid-column:1/-1;text-align:center;font-size:13px}
+
+/* ── RESPONSIVE ── */
+@media(max-width:600px){
+  .topbar{padding:0 14px}
+  .main{padding:14px}
+  .page-tag{display:none}
+  .kpi-val{font-size:22px}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="logo-box">
+    <div class="logo-cross">
+      <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- cruz vermelha -->
+        <rect x="18" y="6" width="16" height="48" rx="3" fill="#B52035"/>
+        <rect x="6" y="18" width="48" height="16" rx="3" fill="#B52035"/>
+        <!-- detalhe amarelo (parte da identidade) -->
+        <rect x="6" y="18" width="16" height="16" rx="3" fill="#F5D000"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-name">Hiper Popular</div>
+      <div class="brand-sub">Drogarias</div>
+    </div>
+  </div>
+  <div class="divider"></div>
+  <div class="page-tag">Metas dos Gerentes</div>
+  <div class="spacer"></div>
+  <div class="date-pill" id="todayDate"></div>
+  <button class="connect-btn" onclick="openSheet()">
+    <i class="ti ti-table"></i> Conectar Planilha
+  </button>
+</div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <input type="text" id="searchInput" placeholder="🔍  Buscar gerente ou unidade..." oninput="filterCards()">
+  <select id="filterStatus" onchange="filterCards()">
+    <option value="">Todos os status</option>
+    <option value="green">✅ No prazo (≥ 80%)</option>
+    <option value="amber">⚠️ Atenção (50–79%)</option>
+    <option value="red">❌ Abaixo (&lt; 50%)</option>
+  </select>
+  <select id="filterInd" onchange="filterCards()">
+    <option value="">Todos os indicadores</option>
+    <option value="gen">Genérico/Similar</option>
+    <option value="perf">Perfumaria</option>
+    <option value="fral">Fralda</option>
+    <option value="leit">Leite</option>
+    <option value="etic">Ético</option>
+    <option value="vita">Vitaminas</option>
+  </select>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- KPIs -->
+  <div>
+    <div class="section-label">Visão Geral</div>
+    <div class="kpi-row">
+      <div class="kpi"><div class="kpi-lbl">Gerentes</div><div class="kpi-val" id="kpiTotal">0</div><div class="kpi-sub">cadastrados</div></div>
+      <div class="kpi"><div class="kpi-lbl">No Prazo</div><div class="kpi-val c-green" id="kpiGreen">0</div><div class="kpi-sub">≥ 80% da meta</div></div>
+      <div class="kpi"><div class="kpi-lbl">Atenção</div><div class="kpi-val c-amber" id="kpiAmber">0</div><div class="kpi-sub">50–79%</div></div>
+      <div class="kpi"><div class="kpi-lbl">Abaixo</div><div class="kpi-val c-red" id="kpiRed">0</div><div class="kpi-sub">&lt; 50%</div></div>
+      <div class="kpi"><div class="kpi-lbl">Média Geral</div><div class="kpi-val c-amber" id="kpiAvg">—</div><div class="kpi-sub">atingimento</div></div>
+      <div class="kpi"><div class="kpi-lbl">Melhor Ind.</div><div class="kpi-val c-green" id="kpiBest" style="font-size:16px;margin-top:4px">—</div><div class="kpi-sub">destaque</div></div>
+    </div>
+  </div>
+
+  <!-- CARDS GERENTES -->
+  <div>
+    <div class="section-label">Gerentes</div>
+    <div class="grid" id="managersGrid"></div>
+  </div>
+
+  <!-- TABELA DIÁRIA -->
+  <div class="daily-wrap">
+    <div class="daily-head">
+      <div class="daily-title">Registro Diário</div>
+      <button class="btn-daily" onclick="openDaily()"><i class="ti ti-plus"></i> Lançar dia</button>
+    </div>
+    <div style="overflow-x:auto">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Data</th><th>Gerente</th><th>Unidade</th>
+            <th>Genérico/Sim (R$)</th><th>Perfumaria (R$)</th>
+            <th>Fralda (un)</th><th>Leite (un)</th>
+            <th>Ético (R$)</th><th>Vitaminas (un)</th>
+          </tr>
+        </thead>
+        <tbody id="dailyBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<!-- MODAL CONECTAR PLANILHA -->
+<div class="modal-bg" id="modalSheet">
+  <div class="modal">
+    <div class="modal-title">Conectar Google Sheets</div>
+    <div class="field">
+      <label>URL CSV da Planilha</label>
+      <input id="sheetUrl" placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv">
+    </div>
+    <div class="hint">
+      <strong>Como obter a URL:</strong><br>
+      1. Abra a planilha no Google Sheets<br>
+      2. <strong>Arquivo → Compartilhar → Publicar na Web</strong><br>
+      3. Selecione a aba <code>metas_gerentes</code><br>
+      4. Formato: <code>Valores separados por vírgula (.csv)</code><br>
+      5. Clique em <strong>Publicar</strong> e copie o link
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="close('modalSheet')">Cancelar</button>
+      <button class="btn-ok" onclick="loadSheet()">Carregar Dados</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL REGISTRO DIÁRIO -->
+<div class="modal-bg" id="modalDaily">
+  <div class="modal">
+    <div class="modal-title">Lançar Resultado Diário</div>
+    <div class="modal-grid">
+      <div class="field"><label>Data</label><input type="date" id="dData"></div>
+      <div class="field"><label>Gerente</label><select id="dGerente"></select></div>
+    </div>
+    <div class="modal-grid">
+      <div class="field"><label>Genérico/Similar (R$)</label><input id="dGen" type="number" min="0" placeholder="0"></div>
+      <div class="field"><label>Perfumaria (R$)</label><input id="dPerf" type="number" min="0" placeholder="0"></div>
+    </div>
+    <div class="modal-grid">
+      <div class="field"><label>Fralda (un)</label><input id="dFral" type="number" min="0" placeholder="0"></div>
+      <div class="field"><label>Leite (un)</label><input id="dLeit" type="number" min="0" placeholder="0"></div>
+    </div>
+    <div class="modal-grid">
+      <div class="field"><label>Ético (R$)</label><input id="dEtic" type="number" min="0" placeholder="0"></div>
+      <div class="field"><label>Vitaminas (un)</label><input id="dVita" type="number" min="0" placeholder="0"></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="close('modalDaily')">Cancelar</button>
+      <button class="btn-ok" onclick="saveDaily()">Lançar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DADOS ──────────────────────────────────────────────────────────────────
+// Estrutura: cada gerente tem meta e realizado para cada indicador
+// R$ : gen, perf, etic
+// un : fral, leit, vita
+let managers = [
+  {id:1, nome:'Felipe',  unidade:'Matriz',
+   meta:{gen:0,perf:0,fral:0,leit:0,etic:0,vita:0},
+   real:{gen:0,perf:0,fral:0,leit:0,etic:0,vita:0}},
+  {id:2, nome:'Yhorran', unidade:'Filial 1',
+   meta:{gen:0,perf:0,fral:0,leit:0,etic:0,vita:0},
+   real:{gen:0,perf:0,fral:0,leit:0,etic:0,vita:0}},
+  {id:3, nome:'Karine',  unidade:'Filial 2',
+   meta:{gen:0,perf:0,fral:0,leit:0,etic:0,vita:0},
+   real:{gen:0,perf:0,fral:0,leit:0,etic:0,vita:0}},
+  {id:4, nome:'Lucas',   unidade:'Filial 3',
+   meta:{gen:0,perf:0,fral:0,leit:0,etic:0,vita:0},
+   real:{gen:0,perf:0,fral:0,leit:0,etic:0,vita:0}},
+  {id:5, nome:'Pierre',  unidade:'Filial 4',
+   meta:{gen:0,perf:0,fral:0,leit:0,etic:0,vita:0},
+   real:{gen:0,perf:0,fral:0,leit:0,etic:0,vita:0}},
+];
+
+let daily = [];
+
+const IND_KEYS  = ['gen','perf','fral','leit','etic','vita'];
+const IND_LABEL = ['Genérico/Similar','Perfumaria','Fralda','Leite','Ético','Vitaminas'];
+const IND_UNIT  = ['R$','R$','un','un','R$','un'];
+
+// ── UTILITÁRIOS ────────────────────────────────────────────────────────────
+const pct = (r,m) => m ? Math.min(100, Math.round(r/m*100)) : 0;
+const st  = p => p>=80?'green':p>=50?'amber':'red';
+const ini = n => n.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const fmt = (v,u) => u==='R$' ? 'R$ '+v.toLocaleString('pt-BR') : v.toLocaleString('pt-BR')+' un';
+const fmtDate = d => d.split('-').reverse().join('/');
+
+function avgPct(m){
+  const ps = IND_KEYS.map(k => pct(m.real[k], m.meta[k]));
+  return Math.round(ps.reduce((a,b)=>a+b,0)/ps.length);
+}
+
+// ── RENDER CARDS ──────────────────────────────────────────────────────────
+function renderManagers(list){
+  const grid = document.getElementById('managersGrid');
+  const fi   = document.getElementById('filterInd').value;
+  const keys  = fi ? (fi==='gen'?['gen']:fi==='perf'?['perf']:fi==='fral'?['fral']:fi==='leit'?['leit']:fi==='etic'?['etic']:['vita']) : IND_KEYS;
+  const labels = Object.fromEntries(IND_KEYS.map((k,i)=>[k,IND_LABEL[i]]));
+  const units  = Object.fromEntries(IND_KEYS.map((k,i)=>[k,IND_UNIT[i]]));
+
+  if(!list.length){grid.innerHTML='<div class="empty">Nenhum gerente encontrado.</div>';return}
+
+  grid.innerHTML = list.map(m => {
+    const avg = avgPct(m);
+    const dot = avg>=80?'dot-green':avg>=50?'dot-amber':'dot-red';
+    const rows = keys.map(k => {
+      const p = pct(m.real[k], m.meta[k]);
+      const s = st(p);
+      const bc = s==='green'?'bg-green':s==='amber'?'bg-amber':'bg-red';
+      const tc = s==='green'?'c-green':s==='amber'?'c-amber':'c-red';
+      const u  = units[k];
+      return `
+      <div class="ind-row">
+        <div class="ind-top">
+          <span class="ind-name">${labels[k]}</span>
+          <span class="ind-pct ${tc}">${p}%</span>
+        </div>
+        <div class="ind-vals">${fmt(m.real[k],u)} / ${fmt(m.meta[k],u)}</div>
+        <div class="bar"><div class="bar-fill ${bc}" style="width:${p}%"></div></div>
+      </div>`;
+    }).join('');
+
+    return `
+    <div class="card">
+      <div class="card-bar"></div>
+      <div class="card-head">
+        <div class="avatar">${ini(m.nome)}</div>
+        <div><div class="card-name">${m.nome}</div><div class="card-role">${m.unidade}</div></div>
+        <div class="status-dot ${dot}"></div>
+      </div>
+      <div class="card-body">${rows}</div>
+      <div class="card-foot">
+        <span class="tag">${avg}% geral</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ── RENDER KPIs ───────────────────────────────────────────────────────────
+function renderKPIs(){
+  const t=managers.length; let g=0,a=0,r=0,sum=0;
+  managers.forEach(m=>{const p=avgPct(m);sum+=p;if(p>=80)g++;else if(p>=50)a++;else r++;});
+  document.getElementById('kpiTotal').textContent=t;
+  document.getElementById('kpiGreen').textContent=g;
+  document.getElementById('kpiAmber').textContent=a;
+  document.getElementById('kpiRed').textContent=r;
+  document.getElementById('kpiAvg').textContent=t?Math.round(sum/t)+'%':'—';
+
+  // melhor indicador geral
+  let bestK='',bestP=0;
+  IND_KEYS.forEach(k=>{
+    const tot=managers.reduce((s,m)=>s+m.real[k],0);
+    const met=managers.reduce((s,m)=>s+m.meta[k],0);
+    const p=pct(tot,met);
+    if(p>bestP){bestP=p;bestK=k;}
+  });
+  document.getElementById('kpiBest').textContent = bestK ? IND_LABEL[IND_KEYS.indexOf(bestK)] : '—';
+}
+
+// ── RENDER DAILY ─────────────────────────────────────────────────────────
+function renderDaily(){
+  const body=document.getElementById('dailyBody');
+  if(!daily.length){body.innerHTML='<tr><td colspan="9" style="color:var(--muted);text-align:center;padding:20px">Nenhum lançamento ainda.</td></tr>';return}
+  body.innerHTML=[...daily].sort((a,b)=>b.data.localeCompare(a.data)).slice(0,30).map(d=>{
+    const fmt2=v=>v>0?v.toLocaleString('pt-BR'):'—';
+    return `<tr>
+      <td>${fmtDate(d.data)}</td><td>${d.nome}</td><td>${d.unidade}</td>
+      <td>${d.gen>0?'R$ '+fmt2(d.gen):'—'}</td>
+      <td>${d.perf>0?'R$ '+fmt2(d.perf):'—'}</td>
+      <td>${fmt2(d.fral)}</td><td>${fmt2(d.leit)}</td>
+      <td>${d.etic>0?'R$ '+fmt2(d.etic):'—'}</td>
+      <td>${fmt2(d.vita)}</td>
+    </tr>`;
+  }).join('');
+}
+
+// ── FILTER ────────────────────────────────────────────────────────────────
+function filterCards(){
+  const q  = document.getElementById('searchInput').value.toLowerCase();
+  const fs = document.getElementById('filterStatus').value;
+  const filtered = managers.filter(m=>{
+    const p=avgPct(m); const s=st(p);
+    return (m.nome.toLowerCase().includes(q)||m.unidade.toLowerCase().includes(q))&&(!fs||s===fs);
+  });
+  renderManagers(filtered);
+}
+
+// ── MODALS ────────────────────────────────────────────────────────────────
+function openSheet(){document.getElementById('modalSheet').classList.add('open')}
+function close(id){document.getElementById(id).classList.remove('open')}
+
+function openDaily(){
+  const sel=document.getElementById('dGerente');
+  sel.innerHTML=managers.map(m=>`<option value="${m.id}">${m.nome} — ${m.unidade}</option>`).join('');
+  document.getElementById('dData').value=new Date().toISOString().split('T')[0];
+  ['dGen','dPerf','dFral','dLeit','dEtic','dVita'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('modalDaily').classList.add('open');
+}
+
+function saveDaily(){
+  const mid=+document.getElementById('dGerente').value;
+  const m=managers.find(x=>x.id===mid);
+  daily.unshift({
+    data: document.getElementById('dData').value,
+    nome: m.nome, unidade: m.unidade,
+    gen:  +document.getElementById('dGen').value||0,
+    perf: +document.getElementById('dPerf').value||0,
+    fral: +document.getElementById('dFral').value||0,
+    leit: +document.getElementById('dLeit').value||0,
+    etic: +document.getElementById('dEtic').value||0,
+    vita: +document.getElementById('dVita').value||0,
+  });
+  close('modalDaily');
+  renderDaily();
+}
+
+// ── CARREGAR PLANILHA ─────────────────────────────────────────────────────
+async function loadSheet(){
+  const url = document.getElementById('sheetUrl').value.trim();
+  if(!url)return alert('Cole a URL da planilha publicada.');
+  try{
+    const res = await fetch(url);
+    const txt = await res.text();
+    const rows = txt.trim().split('\n').map(r=>r.split(',').map(c=>c.replace(/^"|"$/g,'').trim()));
+    const hdr  = rows[0].map(h=>h.toLowerCase().replace(/\s+/g,'_'));
+    const gi   = k => hdr.indexOf(k);
+
+    const nm = rows.slice(1).filter(r=>r[0]).map((r,i)=>({
+      id: i+1,
+      nome:    r[gi('nome')]    || '',
+      unidade: r[gi('unidade')] || '',
+      meta:{
+        gen:  +r[gi('meta_generico_sim')]  ||0,
+        perf: +r[gi('meta_perfumaria')]    ||0,
+        fral: +r[gi('meta_fralda_un')]     ||0,
+        leit: +r[gi('meta_leite_un')]      ||0,
+        etic: +r[gi('meta_etico')]         ||0,
+        vita: +r[gi('meta_vitaminas_un')]  ||0,
+      },
+      real:{
+        gen:  +r[gi('real_generico_sim')]  ||0,
+        perf: +r[gi('real_perfumaria')]    ||0,
+        fral: +r[gi('real_fralda_un')]     ||0,
+        leit: +r[gi('real_leite_un')]      ||0,
+        etic: +r[gi('real_etico')]         ||0,
+        vita: +r[gi('real_vitaminas_un')]  ||0,
+      }
+    }));
+
+    if(!nm.length)return alert('Nenhum dado encontrado. Verifique as colunas.');
+    managers = nm;
+    close('modalSheet');
+    refresh();
+    alert(`✅ ${nm.length} gerente(s) carregado(s)!`);
+  }catch(e){alert('Erro ao carregar planilha:\n'+e.message);}
+}
+
+function refresh(){renderManagers(managers);renderKPIs();renderDaily();}
+
+// ── INIT ──────────────────────────────────────────────────────────────────
+const now=new Date();
+document.getElementById('todayDate').textContent=
+  now.toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+
+refresh();
+</script>
+</body>
+</html>
